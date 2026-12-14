@@ -37,7 +37,7 @@ export default function CategoryPage() {
   useEffect(() => {
     async function loadCategoryProducts() {
       setLoading(true);
-      const data = await getProducts({ category: slug });
+      const data = await getProducts({ category: slug, sortBy: 'price-low' });
       setProducts(data);
       setLoading(false);
     }

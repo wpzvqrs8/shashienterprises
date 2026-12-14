@@ -88,22 +88,19 @@ function filterAndSortProductsList(products: Product[], params?: ProductFilterPa
       p.series.toLowerCase().includes(query)
     );
   }
-  if (params.sortBy) {
-    switch (params.sortBy) {
-      case 'price-low':
-        result.sort((a, b) => a.wholesalePrice - b.wholesalePrice);
-        break;
-      case 'price-high':
-        result.sort((a, b) => b.wholesalePrice - a.wholesalePrice);
-        break;
-      case 'newest':
-        result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-        break;
-      case 'recommended':
-      default:
-        result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-        break;
-    }
+  const sortBy = params?.sortBy || 'price-low';
+  switch (sortBy) {
+    case 'price-high':
+      result.sort((a, b) => b.wholesalePrice - a.wholesalePrice);
+      break;
+    case 'newest':
+      result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      break;
+    case 'recommended':
+    case 'price-low':
+    default:
+      result.sort((a, b) => a.wholesalePrice - b.wholesalePrice);
+      break;
   }
 
   return result;

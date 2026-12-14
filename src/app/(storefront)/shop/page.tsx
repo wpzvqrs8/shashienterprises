@@ -24,7 +24,10 @@ function ShopContent() {
   const [selectedBadge, setSelectedBadge] = useState<string>(searchParams.get('badge') || '');
   const [searchQuery, setSearchQuery] = useState<string>(searchParams.get('search') || '');
   const [inStockOnly, setInStockOnly] = useState<boolean>(searchParams.get('inStock') === 'true');
-  const [sortBy, setSortBy] = useState<'recommended' | 'price-low' | 'price-high' | 'newest'>('price-low');
+  const urlSort = searchParams.get('sortBy') || searchParams.get('sort');
+  const validSorts = ['recommended', 'price-low', 'price-high', 'newest'] as const;
+  const initialSort = validSorts.includes(urlSort as any) ? (urlSort as typeof validSorts[number]) : 'price-low';
+  const [sortBy, setSortBy] = useState<'recommended' | 'price-low' | 'price-high' | 'newest'>(initialSort);
   const [maxPrice, setMaxPrice] = useState<number>(5000);
 
   // Pagination state
