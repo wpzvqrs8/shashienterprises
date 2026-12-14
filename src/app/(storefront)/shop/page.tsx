@@ -24,7 +24,7 @@ function ShopContent() {
   const [selectedBadge, setSelectedBadge] = useState<string>(searchParams.get('badge') || '');
   const [searchQuery, setSearchQuery] = useState<string>(searchParams.get('search') || '');
   const [inStockOnly, setInStockOnly] = useState<boolean>(searchParams.get('inStock') === 'true');
-  const [sortBy, setSortBy] = useState<'recommended' | 'price-low' | 'price-high' | 'newest'>('recommended');
+  const [sortBy, setSortBy] = useState<'recommended' | 'price-low' | 'price-high' | 'newest'>('price-low');
   const [maxPrice, setMaxPrice] = useState<number>(5000);
 
   // Pagination state
@@ -56,7 +56,7 @@ function ShopContent() {
     setSearchQuery('');
     setInStockOnly(false);
     setMaxPrice(5000);
-    setSortBy('recommended');
+    setSortBy('price-low');
     router.push('/shop');
   };
 
@@ -134,8 +134,8 @@ function ShopContent() {
               onChange={(e: any) => setSortBy(e.target.value)}
               className="bg-white border border-parchment-300 text-ink-950 text-xs px-3 py-2 rounded-[6px] focus:outline-none focus:border-ember-500 font-bold shadow-sm"
             >
-              <option value="recommended">Recommended (Best Selling)</option>
               <option value="price-low">Price: Low to High</option>
+              <option value="recommended">Recommended (Best Selling)</option>
               <option value="price-high">Price: High to Low</option>
               <option value="newest">Newest Arrivals</option>
             </select>

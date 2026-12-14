@@ -139,7 +139,7 @@ export default function HomePage() {
                 B2B Best Sellers
               </h2>
             </div>
-            <Link href="/shop?sortBy=recommended">
+            <Link href="/shop?sortBy=price-low">
               <Button variant="outline" size="sm" className="gap-1.5 border-parchment-300 text-ink-950">
                 <span>View Full Catalog</span>
                 <ArrowRight className="w-4 h-4" />
