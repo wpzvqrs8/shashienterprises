@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import sharp from 'sharp';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -60,24 +59,12 @@ export async function POST(req: NextRequest) {
     // Determine target format & extension (.png, .webp, or .jpeg)
     const lowerType = originalMimeOrExt.toLowerCase();
     let ext = 'jpeg';
-    let outputBuffer: Buffer;
-
-    try {
-      if (lowerType.includes('png')) {
-        ext = 'png';
-        outputBuffer = await sharp(buffer).png({ compressionLevel: 8 }).toBuffer();
-      } else if (lowerType.includes('webp')) {
-        ext = 'webp';
-        outputBuffer = await sharp(buffer).webp({ quality: 90 }).toBuffer();
-      } else {
-        ext = 'jpeg';
-        outputBuffer = await sharp(buffer).jpeg({ quality: 90, force: true }).toBuffer();
-      }
-    } catch (sharpErr) {
-      // Fallback to JPEG if specific format conversion fails
-      ext = 'jpeg';
-      outputBuffer = await sharp(buffer).jpeg({ quality: 90, force: true }).toBuffer();
+    if (lowerType.includes('png')) {
+      ext = 'png';
+    } else if (lowerType.includes('webp')) {
+      ext = 'webp';
     }
+    const outputBuffer = buffer;
 
     // Generate SKU-based filename: product-142.png (primary) or product-142-2.png, product-142-3.png (gallery)
     let cleanFilename = '';
